@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busca Aluguel - Mapa</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Busca Aluguel</h1>
+      <div class="desired">
+        <label>Local desejado:</label>
+        <input type="text" id="nomeDesejado" />
+        <input type="number" id="latDesejado" step="any" />
+        <input type="number" id="lngDesejado" step="any" />
+        <button id="btnSalvarDesejado">Salvar</button>
+        <button id="btnRecalcular">Recalcular distâncias</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="filters">
+          <h3>Filtros</h3>
+          <input type="text" id="search" placeholder="Buscar por local ou link" />
+          <div class="row">
+            <label>Área min</label><input type="number" id="minArea" step="any" />
+          </div>
+          <div class="row">
+            <label>Área max</label><input type="number" id="maxArea" step="any" />
+          </div>
+          <div class="row">
+            <label>Pacote min</label><input type="number" id="minPacote" step="any" />
+          </div>
+          <div class="row">
+            <label>Pacote max</label><input type="number" id="maxPacote" step="any" />
+          </div>
+          <div class="row">
+            <label>Distância max (km)</label><input type="number" id="maxDist" step="any" />
+          </div>
+          <div class="row">
+            <label>Ordenar por</label>
+            <select id="sortBy">
+              <option value="">-</option>
+              <option value="valor_pacote">Valor pacote</option>
+              <option value="distancia_local_desejado">Distância</option>
+              <option value="area">Área</option>
+            </select>
+            <select id="sortOrder">
+              <option value="asc">Asc</option>
+              <option value="desc">Desc</option>
+            </select>
+          </div>
+          <button id="btnAplicar">Aplicar filtros</button>
+          <a id="btnExport" href="#" target="_blank">Exportar CSV</a>
+        </div>
+        <div class="list">
+          <h3>Imóveis</h3>
+          <ul id="lista"></ul>
+        </div>
+      </aside>
+      <section id="map"></section>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/app.js"></script>
+  <script>
+    // Initialize UI from backend
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+  </body>
+  </html>
+
